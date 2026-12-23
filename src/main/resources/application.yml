@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: tenant-user-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tenant_users
+    username: app
+    password: ${DB_PASSWORD:local_dev_only}
+  jpa:
+    hibernate:
+      ddl-auto: validate   # Flyway creates tables, Hibernate only checks them
+    open-in-view: false
+
+# Week 8, when you add Spring Data MongoDB:
+# data:
+#    mongodb:
+#      uri: mongodb://localhost:27017/tenant_users_audit
+# (On Spring Boot 4 the key is spring.mongodb.uri)
